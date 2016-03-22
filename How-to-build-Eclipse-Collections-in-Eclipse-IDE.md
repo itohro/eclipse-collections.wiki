@@ -47,18 +47,17 @@ $ mvn install -DskipTests=true
 ```
 
 ## Import the project into Eclipse IDE
-Open Eclipse and import the project with "File" -> "Import..." -> "General" -> "Existing Projects into Workspace" => Select root directory as "eclipse-collections-parent", select "Search for nested projects", then click "Finish".
+Open Eclipse and import the project with `File` => `Import...` => `General` => `Existing Projects into Workspace` => Select root directory as "eclipse-collections-parent", select "Search for nested projects", then click "Finish".
 
 Now your project is ready to develop!
 
 ## Getting ready to submit pull request
 
-Once you made changes, rebase your branch onto master with the command below before submitting pull-request.
+Once you made changes, rebase your branch onto master with the command below before submitting pull-request. 
 
 ```
 git fetch --all
 git rebase --onto master eclipse-compile YOUR_BRANCH_NAME
 ```
 
-In case this step causes merge conflicts, discuss with collections-dev@eclipse.org for the right course of actions.
-
+If your changes include files in `eclipse-compile` branch, this step may cause merge conflicts. In case of merge conflicts, discuss with collections-dev@eclipse.org for the right course of actions.
