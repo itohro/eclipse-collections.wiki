@@ -24,7 +24,7 @@ git clone YOUR_FORK_REPO eclipse-collections-parent
 ```
 
 ##### 2. Rebase `eclipse-compile` branch onto `master`. 
-This step is not always necessary if `eclipse-compile` is already rebased, but it's just safe to run it anyways. 
+This step is not always necessary if `eclipse-compile` is already rebased, but it's just safe to run anyways. 
 
 ```
 git checkout -b eclipse-compile origin/eclipse-compile
