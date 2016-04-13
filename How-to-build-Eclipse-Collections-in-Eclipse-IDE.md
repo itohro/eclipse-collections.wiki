@@ -38,7 +38,7 @@ git checkout upstream/ecj-workarounds -b ecj-workarounds
 git checkout -b master
 ```
 
-\*Last command above `git checkout -b master` might cause an error "fatal: A branch named 'master' already exist"), if you already have master branch. In that case, you can run the commands below instead. **Be careful on this step**, as it will override any new commits in local master that are not saved. If you already have some commits you want to keep, you might want to rebase the new commits onto other branch first, 
+\*Last command above `git checkout -b master` might cause an error "fatal: A branch named 'master' already exist", if you already have master branch. In that case, you can run the commands below instead. **Be careful on this step**, as it will override any new commits in local master that are not saved. If you already have some commits you want to keep, you might want to rebase the new commits onto other branch first, 
 
 ```
 git checkout master
