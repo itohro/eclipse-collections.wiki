@@ -23,20 +23,41 @@ This is to avoid naming conflict with the sub-module "eclipse-collections".
 git clone YOUR_FORK_REPO eclipse-collections-parent
 ```
 
-##### 2. Rebase `eclipse-compile` branch onto `master`. 
-This step is not always necessary if `eclipse-compile` is already rebased, but it's just safe to run anyways. 
+##### 2. Use your `master` branch to track `ecj-workarounds` branch
+
+Add eclipse-collections repository as `upstream`.
 
 ```
-git checkout -b eclipse-compile origin/eclipse-compile
-git rebase --onto master origin/eclipse-compile^ origin/eclipse-compile
+git remote add upstream git@github.com:eclipse/eclipse-collections.git
 ```
 
-##### 3. Create your own branch on top of `eclipse-compile` branch.
+Use `master` branch to track `ecj-workarounds` branch.
+```
+git fetch upstream
+git checkout upstream/ecj-workarounds -b ecj-workarounds
+git checkout -b master
+```
+
+\*Last command above `git checkout -b master` might cause an error "fatal: A branch named 'master' already exist"), if you already have master branch. In that case, you can run the commands below instead. Be careful on this step, as it will override any new commits in local master that are not saved. If you already have some commits you want to keep, you might want to rebase the new commits onto other branch first, 
 
 ```
-git checkout -b YOUR_BRANCH_NAME eclipse-compile
+git checkout master
+git reset --hard ecj-workarounds
 ```
 
+At this point, your local repo is ready to make changes. Move to [Run code generation](#run-code-generation).
+
+##### 3. Keep up with `upstream/ecj-workarounds` branch
+
+While you're making changes, `ecj-workarounds` branch might move on top of latest master. If you want to keep up with the move, you can run the commands below during your development.
+
+```
+git fetch upstream
+git rebase --onto upstream/ecj-workarounds ecj-workarounds master
+git branch -D ecj-workarounds
+git checkout upstream/ecj-workarounds -b ecj-workarounds
+git checkout master
+```
 
 ## Run code generation
 
@@ -53,11 +74,20 @@ Now your project is ready to develop!
 
 ## Getting ready to submit pull request
 
-Once you made changes, rebase your branch onto master with the command below before submitting pull-request. 
+Once you made changes and commit to master, there are 2 potential steps depending on whether upstream `ecj-workarounds` branch has moved or not. 
 
+If upstream `ecj-workarounds` hasn't moved.
 ```
-git fetch --all
-git rebase --onto master eclipse-compile YOUR_BRANCH_NAME
+git fetch --upstream
+git rebase upstream/master
+git push origin master
 ```
 
-If your changes include files in `eclipse-compile` branch, this step may cause merge conflicts. In case of merge conflicts, discuss with collections-dev@eclipse.org for the right course of actions.
+If upstream `ecj-workarounds` has moved.
+```
+git fetch --upstream
+git rebase --onto upstream/master ecj-workarounds master
+git push origin master
+```
+
+If your changes include files in `ecj-workarounds` branch, the rebase step may cause conflicts. In case of conflicts, discuss with collections-dev@eclipse.org for the right course of actions.
