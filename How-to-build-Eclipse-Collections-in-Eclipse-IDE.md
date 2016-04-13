@@ -49,7 +49,7 @@ At this point, your local repo is ready to make changes. Move to [Run code gener
 
 ##### 3. Keep up with `upstream/ecj-workarounds` branch
 
-While you're making changes, `ecj-workarounds` branch might move on top of latest master. If you want to keep up with the move, you can run the commands below during your development.
+While you're making changes, `upstream/ecj-workarounds` branch might move on top of the latest `upstream/master`. If you want to keep up with the move, you can run the commands below during your development.
 
 ```
 git fetch upstream
