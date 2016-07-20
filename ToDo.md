@@ -2,4 +2,5 @@
 * Add toBiMap
 * Add Javadoc to detectOptional
 * Add of() method for Multimaps
+* Add default with() method for SortedSet Multimaps (ommit Comparator.naturalOrder())
 * Implement SortedBagMultimap
