@@ -1,5 +1,5 @@
 ## Potential enhancements
-* Add toBiBag
+* Add toBiMap
 * Add Javadoc to detectOptional
 * Add of() method for Multimaps
 * Implement SortedBagMultimap
