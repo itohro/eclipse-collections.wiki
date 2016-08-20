@@ -4,3 +4,6 @@
 * Add of() method for Multimaps
 * Add default with() method for SortedSet Multimaps (ommit Comparator.naturalOrder())
 * Implement SortedBagMultimap
+* Implement flatCollect in primitive collections
+* Implement Collectors2.toJSON()
+* 
