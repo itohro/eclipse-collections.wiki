@@ -7,3 +7,5 @@
 * Implement flatCollect in primitive collections
 * Implement Collectors2.toJSON()
 * JaCoCo
+* ConcurrentHashMapWithHashingStrategy
+
