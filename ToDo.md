@@ -8,4 +8,4 @@
 * Implement Collectors2.toJSON()
 * JaCoCo
 * ConcurrentHashMapWithHashingStrategy
-
+* replace detectIfNone null check with detectOptional call
